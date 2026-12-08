@@ -7,19 +7,19 @@
 <style>
 /* ── FONTES EMBUTIDAS (system stack elegante, sem Google Fonts) ── */
 :root {
-  --bg:        #0d1117;
-  --surface:   #161b22;
-  --surface2:  #1c2330;
-  --border:    #2d3748;
-  --accent:    #3b82f6;
-  --accent2:   #60a5fa;
-  --gold:      #f59e0b;
-  --green:     #22c55e;
-  --red:       #f87171;
-  --text:      #e2e8f0;
-  --muted:     #8b9ab0;
-  --user-bg:   #1e3a5f;
-  --ai-bg:     #1c2330;
+  --bg:        #f5f7fb;
+  --surface:   #ffffff;
+  --surface2:  #f8fafc;
+  --border:    #e2e8f0;
+  --accent:    #2563eb;
+  --accent2:   #1d4ed8;
+  --gold:      #b45309;
+  --green:     #16a34a;
+  --red:       #dc2626;
+  --text:      #1e293b;
+  --muted:     #64748b;
+  --user-bg:   #2563eb;
+  --ai-bg:     #ffffff;
   --r:         14px;
   --serif:     'Georgia', 'Times New Roman', serif;
   --sans:      'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -45,11 +45,11 @@ header{
   align-items:center;
   gap:14px;
   flex-shrink:0;
-  box-shadow:0 2px 12px rgba(0,0,0,.4);
+  box-shadow:0 1px 8px rgba(15,23,42,.06);
 }
 .av{
   width:46px;height:46px;border-radius:50%;
-  background:linear-gradient(135deg,#1e3a5f,#3b82f6);
+  background:linear-gradient(135deg,#1d4ed8,#60a5fa);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-size:18px;font-weight:700;color:#fff;
   flex-shrink:0;
@@ -60,7 +60,7 @@ header{
   width:100%;height:100%;object-fit:cover;border-radius:50%;
   position:absolute;top:0;left:0;
 }
-.hinfo h1{font-family:var(--serif);font-size:17px;color:#fff;font-weight:700}
+.hinfo h1{font-family:var(--serif);font-size:17px;color:#0f172a;font-weight:700}
 .hinfo p{font-size:12px;color:var(--muted);margin-top:2px}
 .sdot{
   display:inline-block;width:7px;height:7px;border-radius:50%;
@@ -80,7 +80,7 @@ header{
 }
 .chips::-webkit-scrollbar{display:none}
 .chip{
-  background:#162032;border:1px solid var(--border);
+  background:#eff6ff;border:1px solid #dbeafe;
   color:var(--accent2);border-radius:20px;
   padding:5px 13px;font-size:12px;font-weight:600;
   cursor:pointer;white-space:nowrap;
@@ -98,7 +98,7 @@ header{
 }
 #chat::-webkit-scrollbar{width:5px}
 #chat::-webkit-scrollbar-track{background:transparent}
-#chat::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+#chat::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
 
 .msg{display:flex;gap:11px;animation:fi .25s ease}
 .msg.user{flex-direction:row-reverse}
@@ -110,7 +110,7 @@ header{
   font-size:13px;font-weight:700;flex-shrink:0;align-self:flex-end;
 }
 .msg.ai .mav{
-  background:linear-gradient(135deg,#1e3a5f,#3b82f6);
+  background:linear-gradient(135deg,#1d4ed8,#60a5fa);
   color:#fff;font-family:var(--serif);
   box-shadow:0 0 0 2px var(--gold);
   overflow:hidden;position:relative;
@@ -128,10 +128,11 @@ header{
 .msg.ai .bubble{
   background:var(--ai-bg);border:1px solid var(--border);
   border-bottom-left-radius:3px;
+  box-shadow:0 1px 3px rgba(15,23,42,.05);
 }
 .msg.user .bubble{
-  background:var(--user-bg);border:1px solid #2d4f7a;
-  border-bottom-right-radius:3px;color:#dbeafe;
+  background:var(--user-bg);border:1px solid var(--user-bg);
+  border-bottom-right-radius:3px;color:#ffffff;
 }
 
 /* Rich content inside bubbles */
@@ -146,14 +147,14 @@ header{
 .bubble ul{padding-left:20px;margin:8px 0}
 .bubble li{margin-bottom:5px}
 .bubble .blk{
-  background:#111827;border-left:3px solid var(--accent);
+  background:#f1f5f9;border-left:3px solid var(--accent);
   padding:10px 13px;border-radius:0 8px 8px 0;
   margin:10px 0;font-size:13.5px;
 }
 .bubble .per{font-size:11px;color:var(--muted);margin-bottom:5px;display:block}
 .bubble .tag{
-  display:inline-block;background:#162032;
-  border:1px solid #2d4f7a;color:var(--accent2);
+  display:inline-block;background:#eff6ff;
+  border:1px solid #bfdbfe;color:var(--accent2);
   border-radius:10px;padding:2px 9px;
   font-size:11px;font-weight:700;margin:2px 2px 2px 0;
 }
@@ -196,11 +197,13 @@ header{
   cursor:pointer;display:flex;align-items:center;justify-content:center;
   transition:background .2s,transform .1s;flex-shrink:0;
 }
-#sb:hover{background:#2563eb}
+#sb:hover{background:#1d4ed8}
 #sb:active{transform:scale(.94)}
-#sb:disabled{background:var(--border);cursor:not-allowed}
+#sb:disabled{background:#cbd5e1;cursor:not-allowed}
 #sb svg{width:19px;height:19px}
 .fn{text-align:center;font-size:11px;color:var(--muted);padding:5px 0 2px;max-width:800px;margin:0 auto}
+
+.msg.user .bubble b,.msg.user .bubble i{color:#fff}
 </style>
 </head>
 <body>
